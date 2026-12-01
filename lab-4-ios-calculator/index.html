@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iOS Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="calculator">
+    <h1 class="title">iOS Calculator</h1>
+
+    <div class="display" id="display">0</div>
+
+    <div class="keys" id="keys">
+      <button class="key light" data-action="clear" id="clear-btn">AC</button>
+      <button class="key dark" data-action="double-zero">00</button>
+      <button class="key dark" data-action="percent">%</button>
+      <button class="key op" data-action="operator" data-op="/">÷</button>
+
+      <button class="key dark" data-action="digit">7</button>
+      <button class="key dark" data-action="digit">8</button>
+      <button class="key dark" data-action="digit">9</button>
+      <button class="key op" data-action="operator" data-op="*">×</button>
+
+      <button class="key dark" data-action="digit">4</button>
+      <button class="key dark" data-action="digit">5</button>
+      <button class="key dark" data-action="digit">6</button>
+      <button class="key op" data-action="operator" data-op="-">−</button>
+
+      <button class="key dark" data-action="digit">1</button>
+      <button class="key dark" data-action="digit">2</button>
+      <button class="key dark" data-action="digit">3</button>
+      <button class="key op" data-action="operator" data-op="+">+</button>
+
+      <button class="key dark wide" data-action="digit">0</button>
+      <button class="key dark" data-action="decimal">.</button>
+      <button class="key op" data-action="equals">=</button>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

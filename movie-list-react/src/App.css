@@ -1,0 +1,119 @@
+:root {
+  --ink: #1d2433;
+  --muted: #667085;
+  --line: #dfe3ea;
+  --paper: #f6f7fb;
+  --card: #ffffff;
+  --blue: #1a73d9;
+  --gold: #f5b301;
+  --red: #d64545;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.app {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 32px 16px 64px;
+}
+
+h1 { margin: 0 0 4px; font-size: 1.9rem; }
+.summary { margin: 0 0 20px; color: var(--muted); }
+.empty { color: var(--muted); padding: 24px 0; }
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  border-radius: 8px;
+}
+button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+input, textarea {
+  font: inherit;
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.add-form, .comment-form { display: flex; gap: 8px; margin-bottom: 16px; }
+.add-form button, .comment-form button {
+  background: var(--blue);
+  color: #fff;
+  padding: 8px 16px;
+  white-space: nowrap;
+}
+
+.movie-list, .comments ul { list-style: none; padding: 0; margin: 0; }
+
+.movie {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+.movie-head { display: flex; justify-content: space-between; align-items: center; }
+.movie-head h3 { margin: 0; font-size: 1.15rem; }
+.remove { background: none; color: var(--red); padding: 4px 8px; }
+.remove:hover { background: #fdeeee; }
+
+.stars { display: flex; gap: 2px; margin: 8px 0 2px; }
+.star {
+  background: none;
+  font-size: 1.6rem;
+  line-height: 1;
+  padding: 2px 4px;
+  color: #cfd4dd;
+}
+.star.on { color: var(--gold); }
+
+.rating-emoji { margin: 4px 0 12px; min-height: 1.5em; }
+.rating-emoji span { color: var(--muted); font-size: 0.9rem; }
+
+.review { resize: vertical; margin-bottom: 8px; }
+
+.toggle { background: none; color: var(--blue); padding: 4px 0; }
+
+.comments { margin-top: 12px; }
+.comments h4 { margin: 0 0 10px; font-size: 0.95rem; }
+
+.comment { display: flex; gap: 10px; margin-bottom: 10px; }
+.avatar {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 0.85rem;
+}
+.bubble {
+  background: #eef0f4;
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 0.9rem;
+}
+.bubble p { margin: 2px 0 6px; }
+.like {
+  background: #fff;
+  color: var(--red);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0 8px;
+  font-size: 0.75rem;
+}

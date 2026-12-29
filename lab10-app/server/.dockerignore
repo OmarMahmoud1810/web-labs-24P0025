@@ -1,0 +1,4 @@
+# Files Docker must not copy into the image.
+node_modules
+.env
+npm-debug.log

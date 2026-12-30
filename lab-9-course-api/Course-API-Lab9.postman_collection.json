@@ -1,0 +1,306 @@
+{
+  "info": {
+    "name": "Course API Lab 9",
+    "description": "Tests all CRUD endpoints. Run 'Create' requests first; the last created course ID is saved automatically.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "courseId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Create Course - Web Development",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const j = pm.response.json();",
+              "if (j._id) pm.collectionVariables.set('courseId', j._id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Complete Web Development Bootcamp\",\n  \"description\": \"HTML, CSS, JavaScript, Node and MongoDB from scratch.\",\n  \"instructor\": \"Mazen\",\n  \"price\": 49.99,\n  \"category\": \"Web Development\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/courses",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "courses"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Create Course - Design",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const j = pm.response.json();",
+              "if (j._id) pm.collectionVariables.set('courseId', j._id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"UI/UX Design Fundamentals\",\n  \"description\": \"Learn design thinking, wireframes and Figma.\",\n  \"instructor\": \"Sara\",\n  \"price\": 29.99,\n  \"category\": \"Design\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/courses",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "courses"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Create Course - Marketing",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const j = pm.response.json();",
+              "if (j._id) pm.collectionVariables.set('courseId', j._id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Digital Marketing 101\",\n  \"description\": \"SEO, social media and email campaigns.\",\n  \"instructor\": \"Ahmed\",\n  \"price\": 19.99,\n  \"category\": \"Marketing\",\n  \"enrolledStudents\": 120\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/courses",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "courses"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Read All Courses",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/courses",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "courses"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Read Courses by Category",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/courses?category=Design",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "courses"
+          ],
+          "query": [
+            {
+              "key": "category",
+              "value": "Design"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Read One Course (last created)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/courses/{{courseId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "courses",
+            "{{courseId}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Update Course (last created)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"price\": 39.99,\n  \"enrolledStudents\": 5\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/courses/{{courseId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "courses",
+            "{{courseId}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Delete Course (last created)",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{baseUrl}}/courses/{{courseId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "courses",
+            "{{courseId}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "ERROR - Missing fields (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Only a title\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/courses",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "courses"
+          ]
+        }
+      }
+    },
+    {
+      "name": "ERROR - Negative price (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"x\",\n  \"description\": \"x\",\n  \"instructor\": \"x\",\n  \"price\": -5,\n  \"category\": \"x\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/courses",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "courses"
+          ]
+        }
+      }
+    },
+    {
+      "name": "ERROR - Invalid ID (400)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/courses/123",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "courses",
+            "123"
+          ]
+        }
+      }
+    },
+    {
+      "name": "ERROR - Not found (404)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/courses/64b7f0f0f0f0f0f0f0f0f0f0",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "courses",
+            "64b7f0f0f0f0f0f0f0f0f0f0"
+          ]
+        }
+      }
+    }
+  ]
+}
